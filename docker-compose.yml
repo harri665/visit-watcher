@@ -1,0 +1,13 @@
+services:
+  visit-watcher:
+    build: .
+    container_name: visit-watcher
+    restart: unless-stopped
+    environment:
+      WATCH_CONTAINER: ${WATCH_CONTAINER}
+      DISCORD_WEBHOOK_URL: ${DISCORD_WEBHOOK_URL}
+      SITE_NAME: ${SITE_NAME:-}
+      COOLDOWN_MINUTES: ${COOLDOWN_MINUTES:-10}
+      IGNORE_BOTS: ${IGNORE_BOTS:-true}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
