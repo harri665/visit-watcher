@@ -2,6 +2,7 @@ services:
   visit-watcher:
     build: .
     container_name: visit-watcher
+    pull_policy: build
     restart: unless-stopped
     environment:
       WATCH_CONTAINER: ${WATCH_CONTAINER}
